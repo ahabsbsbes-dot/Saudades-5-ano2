@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d27">
+<title>Uma turma para sempre ❤️</title>
+<style>
+:root { --pink:#ffb8d8; --cream:#fff5fb; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  min-height:100vh; overflow:hidden; color:var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(ellipse at 15% 20%, #69417e99, transparent 42%),
+    radial-gradient(ellipse at 85% 85%, #a84d7b66, transparent 40%),
+    linear-gradient(145deg,#100d27,#21183f 55%,#351d48);
+}
+#sky { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
+.spark {
+  position:absolute; color:#ffe3f1; opacity:.7;
+  animation:twinkle 3s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from{opacity:.25;transform:scale(.75)} to{opacity:.95;transform:scale(1.2)} }
+.wrap { min-height:100vh; display:grid; place-items:center; padding:22px; position:relative; z-index:1; }
+.card {
+  width:min(760px,100%); min-height:440px; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
+  padding:clamp(28px,6vw,58px) clamp(20px,5vw,48px);
+  border:1px solid #ffffff30; border-radius:30px;
+  background:linear-gradient(145deg,#ffffff16,#ffffff08);
+  box-shadow:0 25px 90px #05030e88; backdrop-filter:blur(14px);
+}
+.kicker { font:600 11px/1.4 Arial,sans-serif; letter-spacing:4px; color:var(--pink); text-transform:uppercase; margin-bottom:22px; }
+.symbol { font-size:clamp(44px,8vw,68px); margin-bottom:20px; filter:drop-shadow(0 5px 15px #ff9dc755); }
+h1 { font-size:clamp(32px,7vw,59px); line-height:1.12; font-weight:600; color:#fff7fc; margin-bottom:24px; text-wrap:balance; }
+.message {
+  min-height:112px; max-width:610px; font:clamp(17px,3.7vw,21px)/1.8 Arial,sans-serif;
+  color:#f5eaf5; white-space:pre-wrap;
+}
+.cursor { display:inline-block; width:2px; height:1.05em; background:var(--pink); margin-left:3px; vertical-align:-.12em; animation:blink .75s steps(2) infinite; }
+@keyframes blink { 50%{opacity:0} }
+.actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:28px; }
+button {
+  border:1px solid #ffd4e8aa; border-radius:999px; padding:13px 24px;
+  color:#301a3d; background:linear-gradient(135deg,#ffe0ef,#ffb8d8);
+  font:700 14px Arial,sans-serif; cursor:pointer; transition:.2s;
+  box-shadow:0 8px 24px #08031344;
+}
+button:hover { transform:translateY(-2px); filter:brightness(1.06); }
+button:disabled { opacity:.45; cursor:default; transform:none; }
+#back { background:#ffffff12; color:#fff1fa; border-color:#ffffff38; box-shadow:none; }
+.progress { width:min(260px,70%); height:3px; border-radius:9px; background:#ffffff25; margin-top:32px; overflow:hidden; }
+#progressBar { height:100%; width:20%; background:var(--pink); transition:width .35s; }
+.counter { margin-top:12px; font:11px Arial,sans-serif; letter-spacing:2px; color:#e6cce2aa; }
+footer { position:fixed; z-index:2; bottom:13px; left:0; right:0; text-align:center; font:11px Arial,sans-serif; color:#f8e6f188; letter-spacing:1px; }
+@media(max-height:650px) { .card{min-height:0;padding:22px 18px}.symbol{margin-bottom:10px}.kicker{margin-bottom:10px}h1{margin-bottom:12px}.message{min-height:85px}.progress{margin-top:18px} }
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<div class="wrap">
+  <main class="card">
+    <div class="kicker">Uma lembrança que fica para sempre</div>
+    <div class="symbol" id="symbol">✦</div>
+    <h1 id="heading">Antes de tudo…</h1>
+    <p class="message"><span id="typed"></span><span class="cursor" id="cursor"></span></p>
+    <div class="actions">
+      <button id="back" type="button" onclick="previousSlide()" disabled>Voltar</button>
+      <button id="next" type="button" onclick="nextSlide()">Começar a ler ❤️</button>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="counter" id="counter">01 / 06</div>
+  </main>
+</div>
+<footer>FEITO COM CARINHO PARA NOSSA TURMA ❤️</footer>
+
+<script>
+const pages = [
+  { icon:"✦", title:"Antes de tudo…", text:"Queremos guardar um pouquinho de tudo o que vivemos. Porque algumas histórias merecem ser lembradas para sempre." , button:"Continuar"},
+  { icon:"📚", title:"Nosso 5º ano", text:"Foram dias de aprendizado, brincadeiras, conversas, trabalhos, risadas e momentos que fizeram parte da nossa história." , button:"Lembrar mais"},
+  { icon:"🥹", title:"Cada momento contou", text:"Até as pequenas coisas vão deixar saudade: encontrar os amigos, dividir segredos, rir sem motivo e viver mais um dia juntos." , button:"Continuar"},
+  { icon:"🫂", title:"A turma que marcou", text:"Cada pessoa fez diferença. Cada amizade, cada abraço e cada sorriso ajudaram a transformar nossa sala em um lugar especial." , button:"Mais uma mensagem"},
+  { icon:"💗", title:"Nossos caminhos continuam", text:"Agora vêm novas fases, novos desafios e novas histórias. Mesmo que a gente siga caminhos diferentes, nunca vamos esquecer tudo o que vivemos." , button:"Última página"},
+  { icon:"❤️", title:"Vamos sentir saudades do 5º ano!", text:"Obrigado por fazerem parte dessa história. Que a vida nos leve a lugares incríveis, mas que a lembrança dessa turma continue sempre viva no nosso coração.\n\nVocês serão inesquecíveis!" , button:"Ler novamente"}
+];
+
+let current = 0;
+let typingTimer = null;
+let typingDone = false;
+const heading = document.getElementById("heading");
+const typed = document.getElementById("typed");
+const cursor = document.getElementById("cursor");
+const next = document.getElementById("next");
+const back = document.getElementById("back");
+const counter = document.getElementById("counter");
+const progressBar = document.getElementById("progressBar");
+const symbol = document.getElementById("symbol");
+
+function typePage() {
+  clearInterval(typingTimer);
+  const page = pages[current];
+  heading.textContent = page.title;
+  symbol.textContent = page.icon;
+  typed.textContent = "";
+  typingDone = false;
+  next.disabled = true;
+  next.textContent = "Escrevendo...";
+  back.disabled = current === 0;
+  counter.textContent = String(current + 1).padStart(2,"0") + " / " + String(pages.length).padStart(2,"0");
+  progressBar.style.width = ((current + 1) / pages.length * 100) + "%";
+  let i = 0;
+  typingTimer = setInterval(() => {
+    typed.textContent += page.text.charAt(i);
+    i++;
+    if (i >= page.text.length) {
+      clearInterval(typingTimer);
+      typingDone = true;
+      cursor.style.display = "none";
+      next.disabled = false;
+      next.textContent = page.button;
+    }
+  }, 34);
+  cursor.style.display = "inline-block";
+}
+function nextSlide() {
+  if (!typingDone) {
+    clearInterval(typingTimer);
+    typed.textContent = pages[current].text;
+    typingDone = true;
+    cursor.style.display = "none";
+    next.disabled = false;
+    next.textContent = pages[current].button;
+    return;
+  }
+  if (current < pages.length - 1) { current++; typePage(); }
+  else { current = 0; typePage(); }
+}
+function previousSlide() {
+  if (current > 0) { current--; typePage(); }
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); nextSlide(); }
+  if (e.key === "ArrowLeft") previousSlide();
+});
+const sky = document.getElementById("sky");
+for (let i=0;i<34;i++) {
+  const s=document.createElement("span");
+  s.className="spark";
+  s.textContent = i%3===0 ? "✦" : "·";
+  s.style.left=(Math.random()*100)+"%";
+  s.style.top=(Math.random()*100)+"%";
+  s.style.fontSize=(8+Math.random()*17)+"px";
+  s.style.animationDelay=(Math.random()*4)+"s";
+  sky.appendChild(s);
+}
+typePage();
+</script>
+</body>
+</html>
